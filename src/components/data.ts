@@ -31,7 +31,7 @@ export const destinations = [
     region: "Kerala",
     description: "Wildlife & spice plantations",
     bestFor: "Jungle experience",
-    img: "/images/destinations/thrissur.jpg",
+    img: "/images/destinations/thekkady.jpg",
   },
   {
     id: 5,
