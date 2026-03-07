@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { navLinks } from "./data";
+import { Mail, PhoneCall } from "lucide-react";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -30,13 +31,14 @@ export default function Header() {
               onMouseLeave={e => e.currentTarget.style.color = 'rgba(245,240,232,0.82)'}
             >
               <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0"
-                style={{ background: 'rgba(200,146,42,0.18)' }}>📞</span>
+                style={{ background: 'rgba(200,146,42,0.18)' }}><PhoneCall className="w-4"/></span>
               <span>+91 90617 56492</span>
             </a>
 
             <span className="topbar-sep w-px h-2.5" style={{ background: 'rgba(255,255,255,0.12)' }} />
 
             {/* Phone 2 */}
+            <div style={{color: "white"}}>|</div>
             <a
               href="tel:+917994401151"
               className="text-xs font-medium no-underline transition-colors duration-200"
@@ -58,7 +60,7 @@ export default function Header() {
               onMouseLeave={e => e.currentTarget.style.color = 'rgba(245,240,232,0.82)'}
             >
               <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0"
-                style={{ background: 'rgba(200,146,42,0.18)' }}>✉</span>
+                style={{ background: 'rgba(200,146,42,0.18)' }}><Mail className="w-4"/></span>
               <span className="hidden md:inline">Bloodmoonholidays@gmail.com</span>
             </a>
           </div>
