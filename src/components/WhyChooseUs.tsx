@@ -1,177 +1,113 @@
-import { Sparkles, Shield, Diamond, Home, Heart, Globe, Moon } from 'lucide-react'
+// WhyUs.jsx — Dark section with feature cards and a promise block
 
-// Define proper type for feature items
-interface Feature {
-  id: number;
-  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
-  title: string;
-  description: string;
-}
+import { features } from "./data";
+import { SectionEyebrow } from "./SectionEyebrow";
 
-const features: Feature[] = [
-  {
-    id: 1,
-    icon: Sparkles,
-    title: 'Personalized Travel Experiences',
-    description:
-      'We don\'t believe in one-size-fits-all trips. Every itinerary is carefully customized to match your interests, budget, and travel style.',
-  },
-  {
-    id: 2,
-    icon: Shield,
-    title: 'Trusted Planning, Stress-Free Travel',
-    description:
-      'From destination selection to hotels, transport, and activities, we take care of every detail so you can travel with peace of mind.',
-  },
-  {
-    id: 3,
-    icon: Diamond,
-    title: 'Honest Pricing & Clear Communication',
-    description:
-      'No hidden charges, no last-minute surprises. What we promise is exactly what you get.',
-  },
-  {
-    id: 4,
-    icon: Home,
-    title: 'Handpicked Destinations & Stays',
-    description:
-      'We carefully select destinations, hotels, and experiences that offer comfort, safety, and authentic local experiences.',
-  },
-  {
-    id: 5,
-    icon: Heart,
-    title: 'Customer-First Approach',
-    description:
-      'Your satisfaction matters to us. Our team is always available to support you before, during, and after your journey.',
-  },
-  {
-    id: 6,
-    icon: Globe,
-    title: 'Create Lasting Memories',
-    description:
-      'You don\'t just visit places—you create stories, capture emotions, and return with memories that last a lifetime.',
-  },
-]
-
-export default function WhyChooseUs() {
+export default function WhyUs() {
   return (
-    <section id='why' className="relative py-24 overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      {/* Decorative Elements */}
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDM0djItaDJ2LTJoLTJ6bTAtNGgydjJoLTJ2LTJ6bS0yIDJ2LTJoLTJ2Mmgyem0wLTJ2LTJoMnYyaC0yem0yLTJoMnYyaC0ydi0yem0wIDZ2LTJoMnYyaC0yem0wIDJ2Mmg0di00aC0ydjJoLTJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
-      
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <div className="text-center mb-20">
+    <section id="why" className="py-24 relative overflow-hidden" style={{ background: '#0a0a0a' }}>
 
-          <div className="inline-flex items-center justify-center p-2 w-24 h-24 mb-6 rounded-full bg-white shadow-2xl">
-            <img src='/images/BLOOD_MOON_LOGO_page-0001-removebg-preview.png' alt="Blood Moon Holidays Logo" className="w-auto" />
-          </div>
-          
-          <h2 className="text-5xl md:text-6xl font-extrabold text-white mb-6 tracking-tight">
-            Why Blood Moon Holidays?
-          </h2>
-          
-          <div className="max-w-3xl mx-auto space-y-6">
-            <p className="text-xl text-gray-200 leading-relaxed">
-              At Blood Moon Holidays, we believe every journey should feel <span className="text-amber-400 font-semibold">special</span>, <span className="text-amber-400 font-semibold">meaningful</span>, and <span className="text-amber-400 font-semibold">unforgettable</span>—just like a rare Blood Moon in the night sky.
-            </p>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              A Blood Moon symbolizes unique moments, powerful experiences, and memories that stay with you forever. That is exactly what we aim to create for every traveler who chooses us.
-            </p>
-          </div>
-        </div>
+      {/* Background radial glows */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            'radial-gradient(ellipse at 80% 20%, rgba(200,146,42,0.06) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(139,26,26,0.08) 0%, transparent 50%)',
+        }}
+      />
 
-        {/* What Makes Us Different */}
-        <div className="mb-20">
-          <div className="text-center mb-16">
-            <h3 className="text-3xl md:text-4xl font-bold text-white mb-3">
-              What Makes Us Different
-            </h3>
-            <div className="w-24 h-1 bg-gradient-to-r from-red-500 to-amber-500 mx-auto rounded-full"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {features.map((feature, index) => {
-              const Icon = feature.icon
-              return (
-                <div 
-                  key={feature.id}
-                  className="group relative bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 hover:bg-white/15 hover:border-amber-500/50 transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                  style={{
-                    animationDelay: `${index * 100}ms`,
-                  }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-amber-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  
-                  <div className="relative">
-                    <div className="inline-flex items-center justify-center w-16 h-16 mb-5 rounded-xl bg-gradient-to-br from-red-500/20 to-amber-500/20 group-hover:from-red-500 group-hover:to-amber-500 transition-all duration-300">
-                      <Icon className="w-8 h-8 text-amber-400 group-hover:text-white transition-colors duration-300" strokeWidth={1.5} />
-                    </div>
-                    
-                    <h4 className="text-xl font-bold text-white mb-4 group-hover:text-amber-400 transition-colors duration-300">
-                      {feature.title}
-                    </h4>
-                    
-                    <p className="text-gray-300 leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative">
 
-        {/* Promise Section */}
-        <div className="relative">
-          <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-amber-600 rounded-3xl blur-xl opacity-30"></div>
-          
-          <div className="relative bg-gradient-to-br from-red-900 via-red-800 to-amber-700 rounded-3xl p-12 md:p-16 text-center shadow-2xl border border-red-500/30">
-            <div className="max-w-4xl mx-auto">
-              <div className="inline-flex items-center justify-center w-16 h-16 mb-6 rounded-full bg-white/20">
-                <Globe className="w-8 h-8 text-white" strokeWidth={1.5} />
+        {/* Section header */}
+        <SectionEyebrow label="Why Choose Us" dark />
+        <h2
+          className="font-cormorant font-semibold text-center leading-tight mb-6"
+          style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#f5f0e8' }}
+        >
+          Why Blood Moon Holidays?
+        </h2>
+        <p
+          className="font-cormorant italic font-light text-center leading-relaxed max-w-2xl mx-auto"
+          style={{ fontSize: 'clamp(1.1rem, 2.5vw, 1.35rem)', color: 'rgba(245,240,232,0.88)', marginBottom: 72 }}
+        >
+          We believe every journey should feel{' '}
+          <strong style={{ color: '#e0aa40', fontStyle: 'normal', fontWeight: 600 }}>special</strong>,{' '}
+          <strong style={{ color: '#e0aa40', fontStyle: 'normal', fontWeight: 600 }}>meaningful</strong>, and{' '}
+          <strong style={{ color: '#e0aa40', fontStyle: 'normal', fontWeight: 600 }}>unforgettable</strong>{' '}
+          — just like a rare Blood Moon in the night sky.
+        </p>
+
+        {/* Feature cards */}
+        <div
+          className="why-grid grid gap-5"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+        >
+          {features.map(f => (
+            <div
+              key={f.title}
+              className="why-card p-8 rounded-xl"
+              style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.13)' }}
+            >
+              <div
+                className="why-card-title font-cormorant font-semibold mb-2.5 leading-snug transition-colors duration-200"
+                style={{ fontSize: '1.2rem', color: '#f5f0e8' }}
+              >
+                {f.title}
               </div>
-              
-              <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Our Promise
-              </h3>
-              
-              <p className="text-xl md:text-2xl text-white/95 leading-relaxed mb-10 font-light">
-                With Blood Moon Holidays, you don't just visit places—you create stories, capture emotions, and return with memories that last a lifetime.
+              <p
+                className="font-light leading-relaxed"
+                style={{ fontSize: '0.86rem', color: 'rgba(245,240,232,0.75)', lineHeight: 1.75 }}
+              >
+                {f.desc}
               </p>
-              
-              <div className="space-y-4">
-                <div className="inline-block bg-white/10 backdrop-blur-sm px-8 py-3 rounded-full border border-white/30">
-                  <div className="flex items-center gap-3">
-                    <Sparkles className="w-5 h-5 text-white" strokeWidth={1.5} />
-                    <p className="text-lg md:text-xl font-semibold text-white">
-                      Travel under the magic of the Blood Moon
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="inline-block bg-white/10 backdrop-blur-sm px-8 py-3 rounded-full border border-white/30 mx-2">
-                  <div className="flex items-center gap-3">
-                    <Shield className="w-5 h-5 text-white" strokeWidth={1.5} />
-                    <p className="text-lg md:text-xl font-semibold text-white">
-                      Travel with confidence
-                    </p>
-                  </div>
-                </div>
-                
-                <div className="inline-block bg-white/10 backdrop-blur-sm px-8 py-3 rounded-full border border-white/30">
-                  <div className="flex items-center gap-3">
-                    <Moon className="w-5 h-5 text-white" strokeWidth={1.5} />
-                    <p className="text-lg md:text-xl font-semibold text-white">
-                      Travel with Blood Moon Holidays
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
+          ))}
+        </div>
+
+        {/* Our Promise block */}
+        <div
+          className="mt-16 rounded-2xl text-center relative overflow-hidden"
+          style={{
+            padding: 'clamp(32px, 5vw, 52px) clamp(20px, 5vw, 48px)',
+            background: 'linear-gradient(135deg, rgba(139,26,26,0.4) 0%, rgba(30,30,30,0.6) 100%)',
+            border: '1px solid rgba(200,146,42,0.2)',
+          }}
+        >
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{ background: 'radial-gradient(ellipse at center, rgba(200,146,42,0.06) 0%, transparent 70%)' }}
+          />
+          <div
+            className="font-cormorant font-semibold mb-3.5 relative"
+            style={{ color: '#f5f0e8', fontSize: 'clamp(1.5rem, 3vw, 2rem)' }}
+          >
+            Our Promise to You
+          </div>
+          <p
+            className="font-light leading-relaxed mb-7 max-w-lg mx-auto relative"
+            style={{ fontSize: '1rem', color: 'rgba(245,240,232,0.65)', lineHeight: 1.8 }}
+          >
+            With Blood Moon Holidays, you don't just visit places — you create stories, capture emotions, and return with memories that last a lifetime.
+          </p>
+          <div className="flex gap-2.5 justify-center flex-wrap relative">
+            {['✦ Travel under the magic', '◈ Travel with confidence', '♡ Travel with Blood Moon'].map(pill => (
+              <span
+                key={pill}
+                className="px-4 py-2 rounded-full text-xs font-semibold tracking-wide"
+                style={{
+                  background: 'rgba(255,255,255,0.07)',
+                  backdropFilter: 'blur(8px)',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  color: 'rgba(245,240,232,0.8)',
+                  letterSpacing: '0.06em',
+                }}
+              >
+                {pill}
+              </span>
+            ))}
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

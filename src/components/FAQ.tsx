@@ -1,122 +1,95 @@
-'use client';
+// FAQ.jsx — Accordion-style frequently asked questions with animated expand/collapse
 
-import { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
-
-const faqs = [
-  {
-    id: 'faq-1',
-    question: 'What is included in your tour packages?',
-    answer:
-      'Our tour packages include accommodation, guided tours, transportation, and daily breakfast. Some packages may include meals, activities, and special experiences depending on your chosen itinerary. We can customize packages based on your preferences.',
-  },
-  {
-  id: 'faq-2',
-  question: 'How do I book a tour package?',
-  answer:
-    'To book a tour package, you can contact our team directly using the contact details provided on this website. Simply reach out via phone, WhatsApp, or email, share your preferred destination and travel dates, and our travel experts will guide you through the booking process.',
-},
-
-  {
-    id: 'faq-5',
-    question: 'Is travel insurance included?',
-    answer:
-      'Travel insurance is optional and available at additional cost. We strongly recommend purchasing it for international trips. We partner with reputable insurance companies to provide comprehensive coverage including medical emergencies, trip cancellation, and baggage loss.',
-  },
-  {
-    id: 'faq-6',
-    question: 'What is the best time to visit Kerala and Tamil Nadu?',
-    answer:
-      'Kerala is best visited from September to March when the weather is cool and pleasant. Tamil Nadu can be visited year-round, but October to February is ideal. Monsoon season (June-August) offers lush landscapes if you enjoy rain and are on a budget.',
-  },
-  {
-    id: 'faq-8',
-    question: 'Are group discounts available?',
-    answer:
-      'Yes! We offer attractive discounts for group bookings of 6 or more people. Please contact our team with your group size, preferred destination, and travel dates for a customized group quotation.',
-  },
-];
+import { useState } from "react";
+import { SectionEyebrow } from "./SectionEyebrow";
+import { faqs } from "./data";
 
 export default function FAQ() {
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const toggleFAQ = (id: string) => {
-    setOpenId(openId === id ? null : id);
-  };
-
   return (
-    <section id="faq" className="py-20 md:py-32 bg-gradient-to-b from-slate-50 to-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-16 md:mb-20">
-          <span className="inline-block px-4 py-1 mb-4 text-sm font-semibold text-blue-600 bg-blue-50 rounded-full">
-            Got Questions?
-          </span>
-          <h2 className="text-5xl md:text-6xl font-bold mb-6 text-gray-900 leading-tight">
-            Frequently Asked
-            <br />
-            <span className="text-blue-600">Questions</span>
-          </h2>
-          <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Everything you need to know about our tour packages and travel services
-          </p>
-        </div>
+    <section id="faq" className="py-24" style={{ background: '#f5f0e8' }}>
+      <div className="max-w-2xl mx-auto px-4 sm:px-6">
 
-        {/* FAQ Items */}
-        <div className="space-y-4 md:space-y-5">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.id}
-              className="group rounded-xl border border-gray-200 bg-white overflow-hidden transition-all duration-300 hover:border-blue-300 hover:shadow-lg"
+        {/* Section header */}
+        <SectionEyebrow label="Got Questions?" />
+        <h2
+          className="font-cormorant font-semibold text-center leading-tight mb-3"
+          style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#0c1a0e' }}
+        >
+          Frequently Asked Questions
+        </h2>
+        <p
+          className="text-center font-light leading-relaxed mb-14 max-w-lg mx-auto"
+          style={{ fontSize: '0.95rem', color: '#5a7060' }}
+        >
+          Everything you need to know before planning your trip with us.
+        </p>
+
+        {/* Accordion items */}
+        {faqs.map((f, i) => (
+          <div
+            key={f.id}
+            className="faq-item rounded-xl overflow-hidden border bg-white mb-3 transition-all duration-200"
+            style={{ borderColor: 'rgba(44,70,48,0.12)' }}
+          >
+            {/* Question row */}
+            <button
+              className="faq-q-bg w-full flex items-start justify-between gap-4 px-4 sm:px-6 py-5 bg-transparent border-none cursor-pointer text-left transition-colors duration-200"
+              onClick={() => setOpenId(openId === f.id ? null : f.id)}
             >
-              {/* Question Button */}
-              <button
-                onClick={() => toggleFAQ(faq.id)}
-                className="w-full flex items-start justify-between p-6 md:p-7 text-left group-hover:bg-gradient-to-r group-hover:from-blue-50/50 group-hover:to-transparent transition-colors duration-300"
+              {/* Number */}
+              <span
+                className="font-cormorant font-semibold flex-shrink-0 leading-snug"
+                style={{ fontSize: '1.1rem', color: '#c8922a', minWidth: 28 }}
               >
-                <div className="flex items-start gap-4 flex-1">
-                  <div className="text-blue-600 font-bold text-lg md:text-xl pt-1 min-w-fit">
-                    {String(index + 1).padStart(2, '0')}
-                  </div>
-                  <span className="text-lg md:text-xl font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-200 text-balance">
-                    {faq.question}
-                  </span>
-                </div>
-                <div className="flex-shrink-0 ml-4 pt-1">
-                  <div className="w-6 h-6 md:w-7 md:h-7 rounded-full bg-blue-100 flex items-center justify-center transition-all duration-300 group-hover:bg-blue-600">
-                    {openId === faq.id ? (
-                      <Minus size={18} className="text-blue-600 group-hover:text-white transition-colors" />
-                    ) : (
-                      <Plus size={18} className="text-blue-600 group-hover:text-white transition-colors" />
-                    )}
-                  </div>
-                </div>
-              </button>
+                {String(i + 1).padStart(2, '0')}
+              </span>
 
-              {/* Answer */}
-              {openId === faq.id && (
-                <div className="px-6 md:px-7 pb-6 md:pb-7 border-t border-gray-100 bg-gradient-to-br from-gray-50/50 to-blue-50/30 animate-in fade-in duration-300">
-                  <div className="ml-10">
-                    <p className="text-base md:text-lg text-gray-700 leading-relaxed">
-                      {faq.answer}
-                    </p>
-                  </div>
-                </div>
-              )}
+              {/* Question text */}
+              <span
+                className="flex-1 text-sm font-semibold leading-snug text-left"
+                style={{ fontSize: '0.95rem', color: '#0c1a0e' }}
+              >
+                {f.q}
+              </span>
+
+              {/* Toggle icon */}
+              <span
+                className="faq-toggle w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-base"
+                style={{
+                  background: openId === f.id ? '#222' : '#ede8dc',
+                  color: openId === f.id ? '#f5f0e8' : '#4a7055',
+                  transform: openId === f.id ? 'rotate(45deg)' : 'none',
+                  transition: 'transform 0.3s, background 0.2s',
+                }}
+              >
+                +
+              </span>
+            </button>
+
+            {/* Answer — animated expand */}
+            <div
+              style={{
+                maxHeight: openId === f.id ? 300 : 0,
+                overflow: 'hidden',
+                transition: 'max-height 0.38s cubic-bezier(0.4,0,0.2,1)',
+              }}
+            >
+              <div
+                className="px-4 sm:px-6 pb-5 text-sm font-light leading-relaxed"
+                style={{
+                  paddingLeft: 'clamp(16px, 5vw, 72px)',
+                  color: '#5a7060',
+                  lineHeight: 1.8,
+                  fontSize: '0.88rem',
+                }}
+              >
+                {f.a}
+              </div>
             </div>
-          ))}
-        </div>
-
-        {/* CTA Section */}
-        {/* <div className="mt-16 md:mt-20 p-8 md:p-10 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 text-white text-center shadow-lg">
-          <h3 className="text-2xl md:text-3xl font-bold mb-3">Still have questions?</h3>
-          <p className="text-blue-100 mb-6 text-lg">
-            Our travel experts are here to help you plan your perfect journey
-          </p>
-          <button className="bg-white text-blue-600 hover:bg-blue-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-95">
-            Get In Touch
-          </button>
-        </div> */}
+          </div>
+        ))}
       </div>
     </section>
   );

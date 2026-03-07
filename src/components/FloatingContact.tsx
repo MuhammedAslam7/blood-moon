@@ -1,27 +1,32 @@
-import { Phone, MessageCircle } from "lucide-react";
+// FloatingContact.jsx — Fixed bottom-right WhatsApp and call buttons
+
+import { MessageCircle, Phone } from "lucide-react";
 
 export default function FloatingContact() {
   return (
-    <div className="fixed right-5 bottom-10 flex flex-col gap-4 z-50">
-      
-      {/* WhatsApp */}
+    <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+
+      {/* WhatsApp button */}
       <a
         href="https://wa.me/917994401151"
         target="_blank"
         rel="noopener noreferrer"
-        className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition duration-300"
+        className="flex items-center justify-center w-12 h-12 rounded-full text-white shadow-lg transition-transform duration-200 hover:scale-110"
+        style={{ background: '#25D366' }}
+        title="WhatsApp"
       >
-        <MessageCircle size={24} />
+        <MessageCircle size={22} />
       </a>
 
-      {/* Call */}
+      {/* Call button */}
       <a
         href="tel:+917994401151"
-        className="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-full shadow-lg transition duration-300"
+        className="flex items-center justify-center w-12 h-12 rounded-full text-white shadow-lg transition-transform duration-200 hover:scale-110"
+        style={{ background: '#222' }}
+        title="Call Us"
       >
-        <Phone size={24} />
+        <Phone size={22} />
       </a>
-
     </div>
   );
 }

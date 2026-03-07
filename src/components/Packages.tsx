@@ -1,98 +1,126 @@
-interface Package {
-  id: number
-  name: string
-  price: string
-  features: string[]
-  popular?: boolean
-}
+// Packages.jsx — Three pricing tier cards: Explorer, Adventurer (popular), Premium
 
-const packages: Package[] = [
-  {
-    id: 1,
-    name: 'Explorer',
-    price: '$49',
-    features: [
-      'Accommodation',
-      'Daily breakfast',
-      'Basic tours',
-      'Airport transfer',
-    ],
-  },
-  {
-    id: 2,
-    name: 'Adventurer',
-    price: '$99',
-    features: [
-      'All Explorer benefits',
-      'Meals included',
-      'Activity packages',
-      'Guide services',
-      'Insurance coverage',
-    ],
-    popular: true,
-  },
-  {
-    id: 3,
-    name: 'Premium',
-    price: '$149',
-    features: [
-      'All Adventurer benefits',
-      'Luxury accommodation',
-      'VIP experiences',
-      '24/7 support',
-      'Travel insurance',
-      'Airport lounge access',
-    ],
-  },
-]
+import { packages } from "./data";
+import { SectionEyebrow } from "./SectionEyebrow";
 
 export default function Packages() {
   return (
-    <section id="packages" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">Travel Packages</h2>
-        <p className="text-center text-gray-600 mb-12 text-lg">
-          Choose the perfect package for your budget and travel style
+    <section id="packages" className="py-24" style={{ background: '#ede8dc' }}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+
+        {/* Section header */}
+        <SectionEyebrow label="Travel Packages" />
+        <h2
+          className="font-cormorant font-semibold text-center leading-tight mb-3"
+          style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', color: '#0c1a0e' }}
+        >
+          Choose Your Journey
+        </h2>
+        <p
+          className="text-center font-light leading-relaxed mb-14 max-w-lg mx-auto"
+          style={{ fontSize: '0.95rem', color: '#5a7060' }}
+        >
+          Thoughtfully designed packages to match every travel style and budget.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {packages.map((pkg) => (
+        {/* Package cards */}
+        <div
+          className="pkg-grid grid gap-5"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))' }}
+        >
+          {packages.map(pkg => (
             <div
-              key={pkg.id}
-              className={`rounded-lg p-8 transition transform hover:scale-105 ${
-                pkg.popular
-                  ? 'bg-blue-600 text-white shadow-2xl ring-2 ring-blue-400'
-                  : 'bg-gray-50 text-gray-900 shadow-md border border-gray-200'
-              }`}
+              key={pkg.name}
+              className="pkg-card-hover rounded-2xl overflow-hidden border flex flex-col relative"
+              style={{
+                background: pkg.popular ? '#0a0a0a' : 'white',
+                borderColor: pkg.popular ? '#0a0a0a' : 'rgba(44,70,48,0.12)',
+              }}
             >
+              {/* Most Popular badge */}
               {pkg.popular && (
-                <div className="text-sm font-bold bg-yellow-400 text-gray-900 py-1 px-3 rounded-full inline-block mb-4">
+                <div
+                  className="absolute top-0 left-1/2 -translate-x-1/2 px-4 py-1 text-xs font-bold uppercase tracking-widest"
+                  style={{
+                    background: '#c8922a',
+                    color: '#0c1a0e',
+                    borderRadius: '0 0 10px 10px',
+                    letterSpacing: '0.16em',
+                    fontSize: '0.58rem',
+                  }}
+                >
                   Most Popular
                 </div>
               )}
-              <h3 className="text-2xl font-bold mb-2">{pkg.name}</h3>
-              <div className="text-4xl font-bold mb-6">{pkg.price}<span className="text-lg">/day</span></div>
-              <ul className="space-y-3 mb-8">
-                {pkg.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center gap-2">
-                    <span className={`text-xl ${pkg.popular ? 'text-yellow-300' : 'text-blue-600'}`}>✓</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <button
-                className={`w-full py-2 px-4 rounded font-bold transition ${
-                  pkg.popular
-                    ? 'bg-white text-blue-600 hover:bg-gray-100'
-                    : 'bg-blue-600 text-white hover:bg-blue-700'
-                }`}
+
+              {/* Price header */}
+              <div
+                className="px-7 pt-9 pb-6"
+                style={{ borderBottom: pkg.popular ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.06)' }}
               >
-                Select Package
-              </button>
+                <div
+                  className="font-cormorant font-semibold text-2xl mb-3"
+                  style={{ color: pkg.popular ? '#f5f0e8' : '#0c1a0e' }}
+                >
+                  {pkg.name}
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span
+                    className="font-cormorant font-bold"
+                    style={{ fontSize: '2.8rem', color: pkg.popular ? '#e0aa40' : '#0c1a0e' }}
+                  >
+                    {pkg.price}
+                  </span>
+                  <span className="text-sm" style={{ color: pkg.popular ? 'rgba(245,240,232,0.45)' : '#5a7060' }}>
+                    {pkg.period}
+                  </span>
+                </div>
+              </div>
+
+              {/* Features list */}
+              <div className="px-7 py-6 flex-1">
+                {pkg.features.map(f => (
+                  <div key={f} className="flex items-center gap-2.5 mb-3 text-sm font-normal">
+                    <span
+                      className="flex-shrink-0 flex items-center justify-center text-xs"
+                      style={{
+                        width: 18, height: 18, borderRadius: '50%',
+                        background: pkg.popular ? 'rgba(200,146,42,0.2)' : 'rgba(74,112,85,0.15)',
+                        color: pkg.popular ? '#e0aa40' : '#4a7055',
+                      }}
+                    >
+                      ✓
+                    </span>
+                    <span style={{ color: pkg.popular ? 'rgba(245,240,232,0.7)' : '#2a3d2d' }}>{f}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA button */}
+              <div className="px-7 pb-7">
+                <button
+                  className="w-full py-3 rounded-lg border-none cursor-pointer text-xs font-bold uppercase tracking-widest transition-all duration-200"
+                  style={{
+                    background: pkg.popular ? '#c8922a' : '#0a0a0a',
+                    color: pkg.popular ? '#0c1a0e' : '#f5f0e8',
+                    letterSpacing: '0.12em',
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.background = pkg.popular ? '#e0aa40' : '#222';
+                    e.currentTarget.style.boxShadow = pkg.popular ? '0 6px 20px rgba(200,146,42,0.4)' : '0 6px 20px rgba(0,0,0,0.3)';
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.background = pkg.popular ? '#c8922a' : '#0a0a0a';
+                    e.currentTarget.style.boxShadow = 'none';
+                  }}
+                >
+                  Select Package
+                </button>
+              </div>
             </div>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }
