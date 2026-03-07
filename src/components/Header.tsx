@@ -31,7 +31,7 @@ export default function Header() {
             >
               <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs flex-shrink-0"
                 style={{ background: 'rgba(200,146,42,0.18)' }}>📞</span>
-              <span className="hidden sm:inline">+91 90617 56492</span>
+              <span>+91 90617 56492</span>
             </a>
 
             <span className="topbar-sep w-px h-2.5" style={{ background: 'rgba(255,255,255,0.12)' }} />
@@ -52,7 +52,7 @@ export default function Header() {
             {/* Email */}
             <a
               href="mailto:Bloodmoonholidays@gmail.com"
-              className="flex items-center gap-1.5 text-xs font-medium no-underline transition-colors duration-200"
+              className="hidden md:flex items-center gap-1.5 text-xs font-medium no-underline transition-colors duration-200"
               style={{ color: 'rgba(245,240,232,0.82)', letterSpacing: '0.02em' }}
               onMouseEnter={e => e.currentTarget.style.color = '#e0aa40'}
               onMouseLeave={e => e.currentTarget.style.color = 'rgba(245,240,232,0.82)'}
