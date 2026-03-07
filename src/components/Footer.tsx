@@ -127,7 +127,9 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/blood_moon_holidays"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-gray-400 hover:text-red-400 transition"
                 aria-label="Instagram"
               >

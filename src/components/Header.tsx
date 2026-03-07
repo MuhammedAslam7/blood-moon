@@ -82,7 +82,7 @@ export default function Header() {
           }
         }
         @media (min-width: 1024px) {
-          .bm-topbar-inner { padding: 7px 2rem; }
+          .bm-topbar-inner { padding: 10px 2rem; }
         }
 
         .bm-contact-group {
@@ -98,10 +98,10 @@ export default function Header() {
           display: flex;
           align-items: center;
           gap: 7px;
-          font-size: 0.7rem;
+          font-size: 0.8rem;
           font-weight: 500;
           letter-spacing: 0.01em;
-          color: rgba(255,255,255,0.6);
+          color: rgba(255,255,255,0.9);
           text-decoration: none;
           transition: color 0.2s;
         }
@@ -334,10 +334,17 @@ export default function Header() {
         <div className="bm-topbar">
           <div className="bm-topbar-inner">
             <div className="bm-contact-group">
-              <a href="tel:+917994401151" className="bm-contact-link">
+              <a href="tel:+919061756492" className="bm-contact-link">
                 <span className="bm-contact-icon">
                   <Phone style={{ width: 10, height: 10, color: 'rgba(255,255,255,0.8)' }} />
                 </span>
+                +91 90617 56492
+              </a>
+              <div style={{color: "white"}}>|</div>
+              <a href="tel:+917994401151" className="bm-contact-link">
+                {/* <span className="bm-contact-icon">
+                  <Phone style={{ width: 10, height: 10, color: 'rgba(255,255,255,0.8)' }} />
+                </span> */}
                 +91 79944 01151
               </a>
               <span className="bm-vdivider" />
