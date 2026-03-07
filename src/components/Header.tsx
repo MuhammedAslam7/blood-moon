@@ -50,7 +50,7 @@ export default function Header() {
             </a>
 
             <span className="topbar-sep w-px h-2.5" style={{ background: 'rgba(255,255,255,0.12)' }} />
-
+               <div style={{color: "white"}}>|</div>
             {/* Email */}
             <a
               href="mailto:Bloodmoonholidays@gmail.com"
